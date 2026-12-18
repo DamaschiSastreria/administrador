@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sastrería Damaschi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161B2E;--vino:#6E1F3A;--vino2:#52162B;--laton:#B58E4C;--papel:#F4F5F7;--linea:#DDE0E6;--texto:#1E2233;--suave:#667085;--ok:#2F6B4F;--okbg:#E6F2EB;--malbg:#F8E7EB;--serif:'Bodoni Moda',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--texto);font:16px/1.5 var(--sans)}
+header{background:var(--ink);background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.07) 22px 23px);border-bottom:3px solid var(--laton);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:30px}
+.marca{font:700 clamp(2rem,5vw,3.1rem)/1 var(--serif);letter-spacing:.02em}
+.marca small{display:block;font:italic 500 1.05rem var(--serif);color:var(--laton);margin-bottom:6px;letter-spacing:.08em}
+nav{display:flex;gap:4px}
+nav a{color:#C9CEDC;text-decoration:none;padding:12px 20px;border-radius:6px 6px 0 0;font-weight:500}
+nav a:hover{color:#fff}nav a.on{background:var(--papel);color:var(--vino);font-weight:600}
+main{padding:34px 0 60px}
+h1{font:700 1.9rem var(--serif);margin:0 0 4px;color:var(--ink)}
+.sub{color:var(--suave);margin:0 0 26px}
+.panel{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 22px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+input{width:100%;padding:11px 13px;border:1px solid #C6CAD4;border-radius:6px;font:inherit;background:#fff;color:var(--texto)}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(181,142,76,.55);outline-offset:1px;border-color:var(--laton)}
+.hint{font-size:.85rem;color:var(--suave);margin-top:5px}
+.btn{background:var(--vino);color:#fff;border:0;padding:12px 24px;border-radius:6px;font:600 1rem var(--sans);cursor:pointer}
+.btn:hover{background:var(--vino2)}
+.btn.sec{background:transparent;color:var(--vino);border:1px solid var(--vino);padding:7px 14px;font-size:.9rem}
+.btn.sec:hover{background:var(--vino);color:#fff}
+.link{background:none;border:0;color:var(--suave);cursor:pointer;font:inherit;font-size:.85rem;text-decoration:underline;padding:4px}
+.calc{margin-top:22px;padding:16px 18px;background:var(--papel);border-left:4px solid var(--laton);border-radius:4px;font-size:.95rem}
+.aviso{padding:16px 20px;border-radius:6px;margin-bottom:22px;font-weight:500;border-left:5px solid;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.aviso.ok{background:var(--okbg);border-color:var(--ok);color:#1E4A36}
+.aviso.debe{background:var(--malbg);border-color:var(--vino);color:var(--vino2);font-size:1.08rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:16px 20px}
+.stat b{display:block;font:700 1.8rem var(--serif)}.stat span{color:var(--suave);font-size:.9rem}
+.stat.alerta b{color:var(--vino)}
+.tabla{overflow-x:auto;background:#fff;border:1px solid var(--linea);border-radius:8px;margin-top:16px}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th{text-align:left;font-size:.85rem;color:var(--suave);font-weight:600;padding:13px 16px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:14px 16px;border-bottom:1px solid var(--linea);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.n{font-weight:600}.m{color:var(--suave);font-size:.88rem}
+.chip{display:inline-block;padding:4px 11px;border-radius:99px;font-size:.84rem;font-weight:600;white-space:nowrap}
+.act{background:#E8ECF6;color:#2B3A67}.ven{background:var(--malbg);color:var(--vino)}.dev{background:var(--okbg);color:var(--ok)}
+.der{text-align:right;white-space:nowrap}
+.vacio{padding:40px;text-align:center;color:var(--suave)}
+.estado{font-size:.85rem;color:var(--suave);margin-top:28px}
+.estado i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--laton);margin-right:6px}
+.estado i.on{background:var(--ok)}
+.fila{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:700px){.grid,.stats{grid-template-columns:1fr}nav a{padding:10px 12px}}
+</style></head><body>
+<header><div class="wrap"><div class="top">
+ <div class="marca"><small>Sastrería</small>Damaschi</div>
+ <nav>
+  <a href="#agendar" data-v="agendar">Nuevo alquiler</a>
+  <a href="#clientes" data-v="clientes">Clientes</a>
+  <a href="#tarifas" data-v="tarifas">Tarifas</a>
+ </nav></div></div></header>
+<main><div class="wrap"><div id="aviso"></div><div id="vista"></div>
+<p class="estado"><i id="punto"></i><span id="modo"></span></p></div></main>
+
+<!-- ============ SINCRONIZACIÓN ENTRE COMPUTADORAS (opcional) ============
+ Para compartir los datos entre varias PC, pega aquí la configuración de tu proyecto
+ de Firebase (Configuración del proyecto > Tus apps > Web). Si lo dejas vacío,
+ los datos se guardan solo en este navegador. -->
+<script>
+const firebaseConfig = {
+  // apiKey: "", authDomain: "", projectId: "", appId: ""
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gs = v => 'Gs. ' + Math.round(v).toLocaleString('es-PY');
+const iso = d => { const z = new Date(d - d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); };
+const hoy = () => iso(new Date());
+const fmt = s => s ? s.split('-').reverse().join('/') : '—';
+const dia = s => new Date(s + 'T00:00:00');
+
+/* ---------- Base de datos (local o Firebase) ---------- */
+let keep = false;
+let rows = [], cfg = { precio: 150000, interes: 10 }, aviso = null, nube = null;
+const usaNube = !!firebaseConfig.projectId;
+
+if (usaNube) {
+  firebase.initializeApp(firebaseConfig);
+  nube = firebase.firestore();
+  nube.collection('alquileres').onSnapshot(s => { rows = s.docs.map(d => ({ id: d.id, ...d.data() })); pintar(); },
+    e => { $('#modo').textContent = 'Error de conexión con la base de datos: ' + e.code; });
+  nube.doc('config/tarifas').onSnapshot(d => { if (d.exists) { cfg = d.data(); pintar(); } });
+} else {
+  try {
+    rows = JSON.parse(localStorage.getItem('dam_rows') || '[]');
+    cfg = JSON.parse(localStorage.getItem('dam_cfg') || 'null') || cfg;
+  } catch (e) {}
+}
+const guardarLocal = () => { try { localStorage.setItem('dam_rows', JSON.stringify(rows)); localStorage.setItem('dam_cfg', JSON.stringify(cfg)); } catch (e) {} };
+const db = {
+  add(o) { if (usaNube) return nube.collection('alquileres').add(o); rows.unshift({ id: String(Date.now()), ...o }); guardarLocal(); },
+  set(id, p) { if (usaNube) return nube.collection('alquileres').doc(id).update(p); Object.assign(rows.find(r => r.id === id), p); guardarLocal(); },
+  del(id) { if (usaNube) return nube.collection('alquileres').doc(id).delete(); rows = rows.filter(r => r.id !== id); guardarLocal(); },
+  cfg(c) { cfg = c; if (usaNube) return nube.doc('config/tarifas').set(c); guardarLocal(); }
+};
+
+/* ---------- Cálculo: interés = precio x % x días de atraso ---------- */
+function calcular(a) {
+  const fin = a.devolucion ? dia(a.devolucion) : dia(hoy());
+  const dias = Math.max(Math.round((fin - dia(a.limite)) / 864e5), 0);
+  const interes = a.precio * a.pct / 100 * dias;
+  return { ...a, dias, interes, total: a.precio + interes, devuelto: !!a.devolucion };
+}
+
+/* ---------- Vistas ---------- */
+function vAgendar() {
+  return `<h1>Nuevo alquiler</h1>
+  <p class="sub">Registra los datos del cliente y el traje. El interés por atraso se calcula automáticamente.</p>
+  <form class="panel" onsubmit="return agendar(event)"><div class="grid">
+   <div><label for="nombre">Nombre del cliente</label><input id="nombre" required autocomplete="off"></div>
+   <div><label for="numero">Número de contacto</label><input id="numero" required inputmode="tel"></div>
+   <div><label for="color">Color del traje</label><input id="color" list="colores" required>
+    <datalist id="colores"><option>Negro<option>Azul marino<option>Gris<option>Gris oscuro<option>Burdeos<option>Verde botella<option>Beige<option>Blanco</datalist></div>
+   <div><label for="precio">Precio del alquiler (Gs.)</label><input id="precio" type="number" min="0" step="1" value="${Math.round(cfg.precio)}" required>
+    <div class="hint">Tarifa base: puedes cambiarla para este cliente.</div></div>
+   <div><label for="fa">Fecha de alquiler</label><input id="fa" type="date" value="${hoy()}" required></div>
+   <div><label for="fl">Plazo de devolución</label><input id="fl" type="date" min="${hoy()}" required></div>
+  </div>
+  <div class="calc">Por cada día de atraso se cobra <b>${+cfg.interes}%</b> del precio: <b id="xdia"></b> por día.
+   Se modifica en <a href="#tarifas">Tarifas</a>.</div>
+  <p style="margin:22px 0 0"><button class="btn">Agendar alquiler</button></p></form>`;
+}
+function vClientes() {
+  const f = rows.map(calcular), act = f.filter(a => !a.devuelto);
+  const venc = act.filter(a => a.dias > 0).length, pend = act.reduce((s, a) => s + a.interes, 0);
+  const filas = f.map(a => `<tr data-s="${esc((a.nombre + ' ' + a.numero + ' ' + a.color).toLowerCase())}">
+   <td><div class="n">${esc(a.nombre)}</div><div class="m">${esc(a.numero)}</div></td>
+   <td>${esc(a.color)}</td><td>${fmt(a.alquiler)}</td><td>${fmt(a.limite)}</td>
+   <td>${a.devuelto ? `<span class="chip dev">Devuelto ${fmt(a.devolucion)}</span><div class="m">${a.dias ? 'Con ' + a.dias + ' día(s) de atraso' : 'A tiempo'}</div>`
+     : a.dias ? `<span class="chip ven">Vencido · ${a.dias} día(s)</span>` : `<span class="chip act">En alquiler</span>`}</td>
+   <td class="der">${gs(a.precio)}</td>
+   <td class="der">${a.interes ? `<b style="color:var(--vino)">${gs(a.interes)}</b><div class="m">Total ${gs(a.total)}</div>` : '<span class="m">Sin interés</span>'}</td>
+   <td class="der">${a.devuelto ? '' : `<button class="btn sec" onclick="devolver('${a.id}')">Marcar devuelto</button>`}
+    <button class="link" onclick="eliminar('${a.id}')">Eliminar</button></td></tr>`).join('');
+  return `<h1>Clientes</h1>
+  <p class="sub">Todos los alquileres registrados. Marca la devolución para ver si corresponde cobrar interés.</p>
+  <div class="stats">
+   <div class="stat"><b>${act.length}</b><span>Trajes en alquiler</span></div>
+   <div class="stat ${venc ? 'alerta' : ''}"><b>${venc}</b><span>Con plazo vencido</span></div>
+   <div class="stat ${pend ? 'alerta' : ''}"><b>${gs(pend)}</b><span>Interés acumulado hoy</span></div></div>
+  <label for="q" class="m" style="font-weight:500">Buscar cliente</label>
+  <input id="q" type="search" placeholder="Nombre, número o color del traje" autocomplete="off" oninput="buscar()">
+  <div class="tabla"><table><thead><tr><th>Cliente</th><th>Traje</th><th>Alquiler</th><th>Plazo</th><th>Estado</th><th class="der">Precio</th><th class="der">Interés</th><th class="der">Acciones</th></tr></thead>
+  <tbody id="cuerpo">${filas}</tbody></table>
+  ${rows.length ? '' : '<div class="vacio">Aún no hay alquileres. <a href="#agendar">Agenda el primero.</a></div>'}
+  <div class="vacio" id="nada" hidden>Ningún cliente coincide con la búsqueda.</div></div>`;
+}
+function vTarifas() {
+  return `<h1>Tarifas</h1>
+  <p class="sub">Define el precio base del alquiler y el porcentaje de interés diario por atraso.</p>
+  <form class="panel" style="max-width:560px" onsubmit="return tarifas(event)">
+   <div class="grid" style="grid-template-columns:1fr">
+    <div><label for="tp">Precio del alquiler (Gs.)</label><input id="tp" type="number" min="0" step="1" value="${Math.round(cfg.precio)}" required></div>
+    <div><label for="ti">Interés por cada día de atraso (%)</label><input id="ti" type="number" min="0" step="0.1" value="${+cfg.interes}" required>
+     <div class="hint">Se calcula sobre el precio del alquiler, por día.</div></div></div>
+   <div class="calc">Ejemplo: con 3 días de atraso el cliente pagaría <b id="ej"></b> de interés.</div>
+   <p style="margin:22px 0 0"><button class="btn">Guardar tarifas</button></p></form>
+  <div class="panel" style="max-width:560px;margin-top:20px">
+   <label>Copia de seguridad</label>
+   <div class="hint">Descarga todos los datos o restáuralos en otra computadora.</div>
+   <div class="fila"><button class="btn sec" onclick="exportar()">Descargar copia</button>
+    <label class="btn sec" style="margin:0;cursor:pointer">Restaurar copia<input type="file" accept=".json" hidden onchange="importar(event)"></label></div></div>`;
+}
+
+/* ---------- Acciones ---------- */
+function agendar(e) {
+  e.preventDefault();
+  const n = $('#nombre').value.trim();
+  db.add({ nombre: n, numero: $('#numero').value.trim(), color: $('#color').value.trim(),
+    alquiler: $('#fa').value, limite: $('#fl').value, precio: +$('#precio').value, pct: +cfg.interes, devolucion: null });
+  aviso = { c: 'ok', t: `Alquiler de ${n} agendado correctamente.` };
+  keep = true; location.hash = '#clientes'; pintar(); return false;
+}
+function devolver(id) {
+  db.set(id, { devolucion: hoy() });
+  const a = calcular({ ...rows.find(r => r.id === id), devolucion: hoy() });
+  aviso = a.interes > 0
+    ? { c: 'debe', t: `${a.nombre} devolvió el traje con ${a.dias} día(s) de atraso. Debe pagar interés: ${gs(a.interes)} (total a cobrar ${gs(a.total)}).` }
+    : { c: 'ok', t: `${a.nombre} devolvió el traje a tiempo. No debe pagar interés.` };
+  pintar();
+}
+function eliminar(id) { if (confirm('¿Eliminar este registro?')) { db.del(id); aviso = { c: 'ok', t: 'Registro eliminado.' }; pintar(); } }
+function tarifas(e) {
+  e.preventDefault();
+  db.cfg({ precio: +$('#tp').value, interes: +$('#ti').value });
+  aviso = { c: 'ok', t: 'Tarifas actualizadas. Se aplican a los nuevos alquileres.' }; pintar(); return false;
+}
+function buscar() {
+  const t = $('#q').value.trim().toLowerCase(); let v = 0;
+  document.querySelectorAll('#cuerpo tr').forEach(r => { const ok = r.dataset.s.includes(t); r.hidden = !ok; if (ok) v++; });
+  $('#nada').hidden = !(rows.length && !v);
+}
+function exportar() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ rows, cfg })], { type: 'application/json' }));
+  a.download = 'damaschi-copia-' + hoy() + '.json'; a.click();
+}
+function importar(e) {
+  const r = new FileReader();
+  r.onload = () => { try {
+    const d = JSON.parse(r.result);
+    if (usaNube) { d.rows.forEach(({ id, ...o }) => db.add(o)); db.cfg(d.cfg); } else { rows = d.rows; cfg = d.cfg; guardarLocal(); }
+    aviso = { c: 'ok', t: 'Copia restaurada correctamente.' }; pintar();
+  } catch (x) { aviso = { c: 'debe', t: 'El archivo no es una copia válida.' }; pintar(); } };
+  r.readAsText(e.target.files[0]);
+}
+
+/* ---------- Pintar ---------- */
+function pintar() {
+  const v = (location.hash || '#agendar').slice(1);
+  const vista = { agendar: vAgendar, clientes: vClientes, tarifas: vTarifas }[v] ? v : 'agendar';
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === vista));
+  $('#aviso').innerHTML = aviso ? `<div class="aviso ${aviso.c}" role="status"><span>${esc(aviso.t)}</span><button class="link" onclick="aviso=null;pintar()">Cerrar</button></div>` : '';
+  const foco = document.activeElement && document.activeElement.id, q = $('#q') && $('#q').value;
+  if (!(vista === 'agendar' && $('#nombre'))) $('#vista').innerHTML = { agendar: vAgendar, clientes: vClientes, tarifas: vTarifas }[vista]();
+  if (vista === 'clientes' && q) { $('#q').value = q; buscar(); }
+  const p = $('#precio'), o = $('#xdia');
+  if (p && o) { const f = () => o.textContent = gs((+p.value || 0) * cfg.interes / 100); p.oninput = f; f(); }
+  const tp = $('#tp'), ti = $('#ti');
+  if (tp) { const f = () => $('#ej').textContent = gs((+tp.value || 0) * (+ti.value || 0) / 100 * 3); tp.oninput = ti.oninput = f; f(); }
+  $('#punto').className = usaNube ? 'on' : '';
+}
+window.addEventListener('hashchange', () => { if (keep) keep = false; else aviso = null; $('#vista').innerHTML = ''; pintar(); });
+pintar();
+</script></body></html>
